@@ -12,3 +12,4 @@
 | 12/13 | Update project documentation: README 및 프로젝트 관련 문서 업데이트 | 개별 검증 기록 없음 | 최종 analyze, test, build 및 제출 자료 점검 |
 | 12/14 | Finalize ReWear AI v2.0: README, 프로젝트 문서, 실제 기기 검증 자료 및 최종 제출 항목 정리 | analyze: 14 info, 0 warning/error · test: 8 passed · build web: passed | 최종 Git commit 및 v2.0 태그 생성 |
 | 12/14 | Finalize ReWear AI v2.0: README, 프로젝트 문서, 실제 기기 검증 자료 및 최종 제출 항목 정리 | analyze: 14 info, 0 warning/error · test: 8 passed · build web: passed | 최종 Git commit 및 v2.0 태그 생성 |
+| 12/14 | Clean up: 프로젝트 루트에 잘못 생성된 불필요한 npm lock 파일 제거 | git diff --check: passed | v2.0 태그 및 GitHub 배포 |
