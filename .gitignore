@@ -56,3 +56,4 @@ server/node_modules/
 
 # Local database backups
 server/*.backup
+devtools_options.yaml
