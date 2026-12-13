@@ -293,27 +293,159 @@ Clothing Management 화면에서 다크패턴과 정직한 선택 방식을 비�
 
 ### 7.3 화면 검증 자료
 
-`docs/screenshots/` 폴더에 실제 앱 실행 및 기능 검증 자료를 정리했다.
+실제 Android 기기에서 실행한 화면과 주요 기능 검증 결과이다.
 
-| 파일 | 검증 내용 |
-|---|---|
-| 01_wardrobe.png | 옷장 목록 |
-| 02_clothing_detail.png | 의류 상세 |
-| 03_clothing_management.png | 의류 관리 |
-| 04_outfit_creator.png | 코디 구성 |
-| 05_today_my_page.png | Today & My Page |
-| 06_ai_recommendation.png | Mock AI 코디 제안 |
-| 07_dark_pattern.png | Dark Pattern 예시 |
-| 08_honest_version.png | 정직한 선택 방식 |
-| 09_reduce_motion.png | 애니메이션 줄이기 |
-| 10_state_normal.png | Normal 상태 |
-| 11_state_loading.png | Loading 상태 |
-| 12_state_error.png | Error 상태 |
-| 13_state_empty.png | Empty 상태 |
-| 14_api_post_patch.png | API 추가 및 수정 |
-| 15_api_delete.png | API 삭제 |
-| 16_hero_animation.mp4 | Hero 애니메이션 |
-| 17_real_device.png | 실제 기기 실행 |
+#### 핵심 화면
+
+<table>
+<tr>
+<td width="50%">
+
+**1. My Wardrobe**
+
+<img src="docs/screenshots/01_wardrobe.png" width="100%" alt="My Wardrobe" />
+
+</td>
+<td width="50%">
+
+**2. Clothing Detail**
+
+<img src="docs/screenshots/02_clothing_detail.png" width="100%" alt="Clothing Detail" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+**3. Clothing Management**
+
+<img src="docs/screenshots/03_clothing_management.png" width="100%" alt="Clothing Management" />
+
+</td>
+<td>
+
+**4. Outfit Creator**
+
+<img src="docs/screenshots/04_outfit_creator.png" width="100%" alt="Outfit Creator" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+**5. Today & My Page**
+
+<img src="docs/screenshots/05_today_my_page.png" width="100%" alt="Today and My Page" />
+
+</td>
+<td></td>
+</tr>
+</table>
+
+#### 주요 기능 및 UI 상태
+
+<table>
+<tr>
+<td width="50%">
+
+**6. Mock AI Outfit Recommendation**
+
+<img src="docs/screenshots/06_ai_recommendation.png" width="100%" alt="Mock AI Recommendation" />
+
+</td>
+<td width="50%">
+
+**7. Dark Pattern Example**
+
+<img src="docs/screenshots/07_dark_pattern.png" width="100%" alt="Dark Pattern Example" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+**8. Honest Version**
+
+<img src="docs/screenshots/08_honest_version.png" width="100%" alt="Honest Version" />
+
+</td>
+<td>
+
+**9. Reduce Motion**
+
+<img src="docs/screenshots/09_reduce_motion.png" width="100%" alt="Reduce Motion" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+**10. Normal State**
+
+<img src="docs/screenshots/10_state_normal.png" width="100%" alt="Normal State" />
+
+</td>
+<td>
+
+**11. Loading State**
+
+<img src="docs/screenshots/11_state_loading.png" width="100%" alt="Loading State" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+**12. Error State**
+
+<img src="docs/screenshots/12_state_error.png" width="100%" alt="Error State" />
+
+</td>
+<td>
+
+**13. Empty State**
+
+<img src="docs/screenshots/13_state_empty.png" width="100%" alt="Empty State" />
+
+</td>
+</tr>
+</table>
+
+#### API 및 실제 기기 검증
+
+<table>
+<tr>
+<td width="50%">
+
+**14. API POST / PATCH**
+
+<img src="docs/screenshots/14_api_post_patch.png" width="100%" alt="API POST and PATCH" />
+
+</td>
+<td width="50%">
+
+**15. API DELETE**
+
+<img src="docs/screenshots/15_api_delete.png" width="100%" alt="API DELETE" />
+
+</td>
+</tr>
+<tr>
+<td>
+
+**17. Real Android Device**
+
+<img src="docs/screenshots/17_real_device.png" width="100%" alt="Real Android Device" />
+
+</td>
+<td></td>
+</tr>
+</table>
+
+**16. Hero Animation Video**
+
+[Hero Animation 실행 영상 보기](docs/screenshots/16_hero_animation.mp4)
+
 
 ## 8. 디자인 방향
 
