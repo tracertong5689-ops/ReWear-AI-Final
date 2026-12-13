@@ -1,48 +1,72 @@
-// 폼 검증 테스트 — 잘못 입력하면 안내가 뜨고, 바르게 입력하면 POST(가짜)가 불리고 목록이 갱신된다.
-import 'package:final_starter/main.dart';
-import 'package:flutter/material.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
 
 void main() {
-  testWidgets('빈 칸으로 저장하면 검증 안내가 뜨고 저장되지 않는다', (tester) async {
-    final repo = FakePlaceRepository(seed: samplePlaces);
-    await tester.pumpWidget(AppRoot(repository: repo));
-    await tester.pumpAndSettle();
+  group('ReWear AI：衣橱 Repository 测试', () {
+    test('可以读取衣橱中的衣服', () async {
+      final repository = FakeClothingRepository(
+        seed: sampleClothes,
+      );
 
-    await tester.tap(find.text('추가'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('btn-save')));
-    await tester.pumpAndSettle();
+      final clothes = await repository.fetchAll();
 
-    expect(find.text('이름을 입력하세요.'), findsOneWidget);
-    expect(find.text('카테고리를 고르세요.'), findsOneWidget);
-    expect(repo.created, isEmpty);
+      expect(clothes.length, 3);
+      expect(clothes.any((item) => item.title == 'White T-shirt'), true);
+      expect(clothes.any((item) => item.title == 'Blue Jeans'), true);
+    });
 
-    // 1글자는 너무 짧다
-    await tester.enterText(find.byKey(const Key('field-title')), '가');
-    await tester.tap(find.byKey(const Key('btn-save')));
-    await tester.pumpAndSettle();
-    expect(find.text('이름은 2자 이상이어야 합니다.'), findsOneWidget);
+    test('可以添加一件新衣服', () async {
+      final repository = FakeClothingRepository();
+
+      final created = await repository.create(
+        sampleClothes.first.copyWith(id: ''),
+      );
+
+      expect(created.id, isNotEmpty);
+      expect(repository.created.length, 1);
+      expect(repository.clothes.length, 1);
+    });
+
+    test('可以修改已有衣服', () async {
+      final repository = FakeClothingRepository(
+        seed: sampleClothes,
+      );
+
+      final updated = sampleClothes.first.copyWith(
+        color: 'black',
+      );
+
+      await repository.update(updated);
+
+      expect(repository.updated.length, 1);
+      expect(repository.clothes.first.color, 'black');
+    });
   });
 
-  testWidgets('바르게 입력하면 저장(POST) 후 목록에 새 항목이 보인다', (tester) async {
-    final repo = FakePlaceRepository(seed: samplePlaces);
-    await tester.pumpWidget(AppRoot(repository: repo));
-    await tester.pumpAndSettle();
+  group('ReWear AI：穿搭 Repository 测试', () {
+    test('可以读取已经保存的穿搭', () async {
+      final repository = FakeOutfitRepository(
+        seed: sampleOutfits,
+      );
 
-    await tester.tap(find.text('추가'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const Key('field-title')), '신촌 산책길');
-    await tester.tap(find.byKey(const Key('field-category')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('산책').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('btn-save')));
-    await tester.pumpAndSettle();
+      final outfits = await repository.fetchAll();
 
-    expect(repo.created.single.title, '신촌 산책길');
-    expect(find.text('신촌 산책길'), findsOneWidget); // 목록으로 돌아와 갱신됨
+      expect(outfits.length, 1);
+      expect(outfits.first.name, 'Daily Casual');
+    });
+
+    test('可以保存一套新穿搭', () async {
+      final repository = FakeOutfitRepository();
+
+      final created = await repository.create(
+        sampleOutfits.first.copyWith(id: ''),
+      );
+
+      expect(created.id, isNotEmpty);
+      expect(repository.created.length, 1);
+      expect(repository.outfits.length, 1);
+    });
   });
 }

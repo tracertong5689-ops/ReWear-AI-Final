@@ -5,7 +5,8 @@ import '../models/place.dart';
 import 'place_repository.dart';
 
 class MemoryPlaceRepository implements PlaceRepository {
-  MemoryPlaceRepository({List<Place>? seed}) : _places = [...(seed ?? demoPlaces)];
+  MemoryPlaceRepository({List<Place>? seed})
+    : _places = [...(seed ?? demoPlaces)];
 
   final List<Place> _places;
   int _nextId = 100;
