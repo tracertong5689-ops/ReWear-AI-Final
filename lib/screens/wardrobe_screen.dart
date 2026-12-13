@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,20 +15,33 @@ class WardrobeScreen extends StatefulWidget {
 
 class _WardrobeScreenState extends State<WardrobeScreen> {
   String _selectedCategory = 'all';
+  String _searchQuery = '';
+
+  final TextEditingController _searchController =
+      TextEditingController();
 
   final List<Map<String, String>> _categories = [
-    {'id': 'all', 'name': '全部'},
-    {'id': 'top', 'name': '上衣'},
-    {'id': 'bottom', 'name': '下装'},
-    {'id': 'shoes', 'name': '鞋子'},
-    {'id': 'outerwear', 'name': '外套'},
-    {'id': 'accessory', 'name': '配饰'},
+    {'id': 'all', 'name': '전체'},
+    {'id': 'top', 'name': '상의'},
+    {'id': 'bottom', 'name': '하의'},
+    {'id': 'outerwear', 'name': '아우터'},
+    {'id': 'shoes', 'name': '신발'},
+    {'id': 'bag', 'name': '가방'},
+    {'id': 'accessory', 'name': '액세서리'},
   ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _openAddScreen() async {
     await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => const ClothingFormScreen()),
+      MaterialPageRoute(
+        builder: (_) => const ClothingFormScreen(),
+      ),
     );
   }
 
@@ -40,27 +54,69 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
     );
   }
 
+  List<Clothing> _filterClothes(List<Clothing> clothes) {
+    return clothes.where((item) {
+      final matchesCategory = _selectedCategory == 'all' ||
+          item.category == _selectedCategory;
+
+      final query = _searchQuery.trim().toLowerCase();
+
+      final matchesSearch = query.isEmpty ||
+          item.title.toLowerCase().contains(query) ||
+          item.color.toLowerCase().contains(query) ||
+          item.subtitle.toLowerCase().contains(query) ||
+          item.tags.any(
+            (tag) => tag.toLowerCase().contains(query),
+          );
+
+      return matchesCategory && matchesSearch;
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<ClothingViewModel>();
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
     return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text(
           'My Wardrobe',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
+          ),
         ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Row(
-                children: [
-                  const Icon(Icons.favorite, color: Colors.pink, size: 19),
-                  const SizedBox(width: 5),
-                  Text('${vm.favoriteCount}'),
-                ],
-              ),
+          Container(
+            margin: const EdgeInsets.only(right: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 13,
+              vertical: 8,
+            ),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF0E9E1),
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.favorite_rounded,
+                  color: Color(0xFFB77D76),
+                  size: 17,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  '${vm.favoriteCount}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                    color: Color(0xFF59483C),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -68,74 +124,191 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // 页面标题
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+            padding: const EdgeInsets.fromLTRB(22, 14, 22, 0),
             child: Text(
-              '我的衣橱',
-              style: Theme.of(
-                context,
-              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              '整理你的衣服，发现更多穿搭可能。',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              '나의 옷장',
+              style: theme.textTheme.headlineMedium?.copyWith(
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -1,
+                color: const Color(0xFF342D27),
               ),
             ),
           ),
+
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 7, 22, 0),
+            child: Text(
+              '오늘의 나를 완성하는 나만의 옷장',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 13,
+                color: const Color(0xFF95877B),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          // 搜索框
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Container(
+              height: 47,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFDF9),
+                borderRadius: BorderRadius.circular(15),
+                border: Border.all(
+                  color: const Color(0xFFEAE1D7),
+                ),
+              ),
+              child: TextField(
+                controller: _searchController,
+                onChanged: (value) {
+                  setState(() {
+                    _searchQuery = value;
+                  });
+                },
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF342D27),
+                ),
+                decoration: InputDecoration(
+                  hintText: '옷 이름이나 색상으로 검색하기',
+                  hintStyle: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFFB3A69B),
+                  ),
+                  prefixIcon: const Icon(
+                    Icons.search_rounded,
+                    color: Color(0xFF95877B),
+                    size: 21,
+                  ),
+                  suffixIcon: _searchQuery.isEmpty
+                      ? null
+                      : IconButton(
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {
+                              _searchQuery = '';
+                            });
+                          },
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            size: 18,
+                          ),
+                        ),
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 13,
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           const SizedBox(height: 18),
 
+          // 分类筛选
           SizedBox(
-            height: 42,
+            height: 39,
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               scrollDirection: Axis.horizontal,
               itemCount: _categories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              separatorBuilder: (_, __) =>
+                  const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final category = _categories[index];
-                final selected = _selectedCategory == category['id'];
+                final selected =
+                    _selectedCategory == category['id'];
 
                 return ChoiceChip(
                   label: Text(category['name']!),
                   selected: selected,
+                  showCheckmark: false,
                   onSelected: (_) {
                     setState(() {
                       _selectedCategory = category['id']!;
                     });
                   },
+                  labelStyle: TextStyle(
+                    fontSize: 12,
+                    fontWeight: selected
+                        ? FontWeight.w700
+                        : FontWeight.w500,
+                    color: selected
+                        ? Colors.white
+                        : const Color(0xFF796B60),
+                  ),
+                  backgroundColor: const Color(0xFFFFFDF9),
+                  selectedColor: const Color(0xFF8C7059),
+                  side: BorderSide(
+                    color: selected
+                        ? const Color(0xFF8C7059)
+                        : const Color(0xFFE8DED3),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                 );
               },
             ),
           ),
-          const SizedBox(height: 12),
 
+          const SizedBox(height: 17),
+
+          // 衣服列表
           Expanded(
             child: FutureBuilder<List<Clothing>>(
               future: vm.clothesFuture,
               builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
+                if (snapshot.connectionState ==
+                    ConnectionState.waiting) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: Color(0xFF8C7059),
+                    ),
+                  );
                 }
 
                 if (snapshot.hasError) {
                   return Center(
                     child: Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: const EdgeInsets.all(28),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.cloud_off_outlined, size: 48),
-                          const SizedBox(height: 12),
-                          const Text('衣橱加载失败，请检查服务器连接。'),
-                          const SizedBox(height: 12),
+                          const Icon(
+                            Icons.cloud_off_outlined,
+                            size: 48,
+                            color: Color(0xFFB3A69B),
+                          ),
+                          const SizedBox(height: 16),
+                          const Text(
+                            '옷장을 불러오지 못했어요.',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF59483C),
+                            ),
+                          ),
+                          const SizedBox(height: 7),
+                          const Text(
+                            '서버 연결을 확인한 후 다시 시도해 주세요.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF95877B),
+                            ),
+                          ),
+                          const SizedBox(height: 18),
                           FilledButton.icon(
                             onPressed: vm.load,
                             icon: const Icon(Icons.refresh),
-                            label: const Text('重新加载'),
+                            label: const Text('다시 불러오기'),
                           ),
                         ],
                       ),
@@ -144,45 +317,91 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                 }
 
                 final allClothes = snapshot.data ?? [];
-
-                final clothes = _selectedCategory == 'all'
-                    ? allClothes
-                    : allClothes
-                          .where((item) => item.category == _selectedCategory)
-                          .toList();
+                final clothes = _filterClothes(allClothes);
 
                 if (allClothes.isEmpty) {
-                  return _EmptyWardrobe(onAdd: _openAddScreen);
+                  return _EmptyWardrobe(
+                    onAdd: _openAddScreen,
+                  );
                 }
 
                 if (clothes.isEmpty) {
-                  return const Center(child: Text('这个分类暂时没有衣服。'));
+                  return Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.search_off_rounded,
+                          size: 48,
+                          color: Color(0xFFB3A69B),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          '검색 결과가 없어요.',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF59483C),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          '다른 이름이나 카테고리로 검색해 보세요.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF95877B),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
                 }
 
                 return RefreshIndicator(
+                  color: const Color(0xFF8C7059),
                   onRefresh: () async {
                     vm.load();
                     await vm.clothesFuture;
                   },
-                  child: GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 90),
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.72,
-                        ),
-                    itemCount: clothes.length,
-                    itemBuilder: (context, index) {
-                      final clothing = clothes[index];
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final width = constraints.maxWidth;
 
-                      return ClothingCard(
-                        clothing: clothing,
-                        onTap: () => _openDetail(clothing),
-                        onFavorite: () => vm.toggleFavorite(clothing.id),
-                        isFavorite: vm.isFavorite(clothing.id),
+                      final crossAxisCount = width >= 1050
+                          ? 4
+                          : width >= 700
+                              ? 3
+                              : 2;
+
+                      return GridView.builder(
+                        padding: const EdgeInsets.fromLTRB(
+                          18,
+                          2,
+                          18,
+                          110,
+                        ),
+                        physics:
+                            const AlwaysScrollableScrollPhysics(),
+                        gridDelegate:
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: crossAxisCount,
+                          crossAxisSpacing: 13,
+                          mainAxisSpacing: 15,
+                          childAspectRatio: 0.70,
+                        ),
+                        itemCount: clothes.length,
+                        itemBuilder: (context, index) {
+                          final clothing = clothes[index];
+
+                          return ClothingCard(
+                            clothing: clothing,
+                            onTap: () => _openDetail(clothing),
+                            onFavorite: () =>
+                                vm.toggleFavorite(clothing.id),
+                            isFavorite:
+                                vm.isFavorite(clothing.id),
+                          );
+                        },
                       );
                     },
                   ),
@@ -194,13 +413,23 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openAddScreen,
-        icon: const Icon(Icons.add),
-        label: const Text('添加衣服'),
+        backgroundColor: const Color(0xFF8C7059),
+        foregroundColor: Colors.white,
+        elevation: 3,
+        icon: const Icon(Icons.add_rounded),
+        label: const Text(
+          '옷 추가하기',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 13,
+          ),
+        ),
       ),
     );
   }
 }
 
+// 衣服商品卡片
 class ClothingCard extends StatelessWidget {
   const ClothingCard({
     super.key,
@@ -217,9 +446,10 @@ class ClothingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return Material(
+      color: const Color(0xFFFFFDF9),
+      borderRadius: BorderRadius.circular(19),
       clipBehavior: Clip.antiAlias,
-      elevation: 1,
       child: InkWell(
         onTap: onTap,
         child: Column(
@@ -230,27 +460,64 @@ class ClothingCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   _ClothingImage(image: clothing.image),
+
+                  // 收藏按钮
                   Positioned(
-                    top: 6,
-                    right: 6,
+                    top: 9,
+                    right: 9,
                     child: Material(
-                      color: Colors.white.withValues(alpha: 0.9),
+                      color: Colors.white.withValues(alpha: 0.94),
                       shape: const CircleBorder(),
                       child: IconButton(
                         visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(
+                          minWidth: 36,
+                          minHeight: 36,
+                        ),
+                        padding: EdgeInsets.zero,
                         icon: Icon(
-                          isFavorite ? Icons.favorite : Icons.favorite_border,
-                          color: isFavorite ? Colors.pink : Colors.black87,
+                          isFavorite
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded,
+                          size: 19,
+                          color: isFavorite
+                              ? const Color(0xFFB77D76)
+                              : const Color(0xFF75675D),
                         ),
                         onPressed: onFavorite,
+                      ),
+                    ),
+                  ),
+
+                  // 分类标签
+                  Positioned(
+                    left: 9,
+                    top: 9,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.90),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        _categoryName(clothing.category),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF796B60),
+                        ),
                       ),
                     ),
                   ),
                 ],
               ),
             ),
+
             Padding(
-              padding: const EdgeInsets.fromLTRB(10, 9, 10, 10),
+              padding: const EdgeInsets.fromLTRB(11, 10, 11, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -258,14 +525,21 @@ class ClothingCard extends StatelessWidget {
                     clothing.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF342D27),
+                    ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 5),
                   Text(
-                    '${_categoryName(clothing.category)} · ${clothing.color}',
+                    _colorName(clothing.color),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xFF95877B),
+                    ),
                   ),
                 ],
               ),
@@ -277,15 +551,23 @@ class ClothingCard extends StatelessWidget {
   }
 }
 
+// 衣服详情页
 class ClothingDetailScreen extends StatelessWidget {
-  const ClothingDetailScreen({super.key, required this.clothing});
+  const ClothingDetailScreen({
+    super.key,
+    required this.clothing,
+  });
 
   final Clothing clothing;
 
   Future<void> _edit(BuildContext context) async {
     await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => ClothingFormScreen(clothing: clothing)),
+      MaterialPageRoute(
+        builder: (_) => ClothingFormScreen(
+          clothing: clothing,
+        ),
+      ),
     );
   }
 
@@ -295,75 +577,141 @@ class ClothingDetailScreen extends StatelessWidget {
     final isFavorite = vm.isFavorite(clothing.id);
 
     return Scaffold(
+      backgroundColor: const Color(0xFFFAF7F2),
       appBar: AppBar(
-        title: const Text('衣服详情'),
+        title: const Text('옷 상세 정보'),
         actions: [
           IconButton(
-            tooltip: '收藏',
+            tooltip: '즐겨찾기',
             onPressed: () => vm.toggleFavorite(clothing.id),
             icon: Icon(
-              isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: isFavorite ? Colors.pink : null,
+              isFavorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
+              color: isFavorite
+                  ? const Color(0xFFB77D76)
+                  : null,
             ),
           ),
           IconButton(
-            tooltip: '编辑',
+            tooltip: '수정',
             onPressed: () => _edit(context),
             icon: const Icon(Icons.edit_outlined),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(22),
             child: AspectRatio(
-              aspectRatio: 1,
+              aspectRatio: 0.95,
               child: _ClothingImage(image: clothing.image),
             ),
           ),
-          const SizedBox(height: 24),
+
+          const SizedBox(height: 25),
+
           Text(
             clothing.title,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontSize: 25,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF342D27),
+                ),
           ),
-          const SizedBox(height: 8),
+
+          const SizedBox(height: 9),
+
           Text(
-            clothing.subtitle.isEmpty ? '暂无描述' : clothing.subtitle,
-            style: Theme.of(context).textTheme.bodyLarge,
+            clothing.subtitle.isEmpty
+                ? '등록된 설명이 없어요.'
+                : clothing.subtitle,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Color(0xFF95877B),
+              height: 1.6,
+            ),
           ),
-          const SizedBox(height: 20),
-          _DetailRow(label: '分类', value: _categoryName(clothing.category)),
-          _DetailRow(
-            label: '颜色',
-            value: clothing.color.isEmpty ? '未填写' : clothing.color,
+
+          const SizedBox(height: 25),
+
+          Container(
+            padding: const EdgeInsets.all(17),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFDF9),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: const Color(0xFFEAE1D7),
+              ),
+            ),
+            child: Column(
+              children: [
+                _DetailRow(
+                  label: '카테고리',
+                  value: _categoryName(clothing.category),
+                ),
+                const Divider(
+                  height: 22,
+                  color: Color(0xFFEAE1D7),
+                ),
+                _DetailRow(
+                  label: '색상',
+                  value: clothing.color.isEmpty
+                      ? '미입력'
+                      : _colorName(clothing.color),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 16),
-          Text(
-            '衣服标签',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+
+          const SizedBox(height: 25),
+
+          const Text(
+            '옷 태그',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF342D27),
+            ),
           ),
-          const SizedBox(height: 8),
+
+          const SizedBox(height: 12),
+
           if (clothing.tags.isEmpty)
-            const Text('暂无标签')
+            const Text(
+              '등록된 태그가 없어요.',
+              style: TextStyle(
+                fontSize: 13,
+                color: Color(0xFF95877B),
+              ),
+            )
           else
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: clothing.tags
-                  .map((tag) => Chip(label: Text(tag)))
+                  .map(
+                    (tag) => Chip(
+                      label: Text(tag),
+                      backgroundColor: const Color(0xFFF0E9E1),
+                      side: BorderSide.none,
+                      labelStyle: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF796B60),
+                      ),
+                    ),
+                  )
                   .toList(),
             ),
-          const SizedBox(height: 28),
+
+          const SizedBox(height: 30),
+
           FilledButton.icon(
             onPressed: () => _edit(context),
             icon: const Icon(Icons.edit_outlined),
-            label: const Text('编辑衣服信息'),
+            label: const Text('옷 정보 수정하기'),
           ),
         ],
       ),
@@ -371,41 +719,76 @@ class ClothingDetailScreen extends StatelessWidget {
   }
 }
 
+// 本地图片组件
 class _ClothingImage extends StatelessWidget {
-  const _ClothingImage({required this.image});
+  const _ClothingImage({
+    required this.image,
+  });
 
   final String image;
 
   @override
   Widget build(BuildContext context) {
-    if (image.trim().isEmpty) {
+    Widget placeholder({bool error = false}) {
       return Container(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        color: const Color(0xFFF0E9E1),
         alignment: Alignment.center,
-        child: Icon(
-          Icons.checkroom_outlined,
-          size: 58,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              error
+                  ? Icons.image_not_supported_outlined
+                  : Icons.checkroom_outlined,
+              size: 42,
+              color: const Color(0xFFB3A69B),
+            ),
+            const SizedBox(height: 7),
+            Text(
+              error ? '이미지를 불러올 수 없어요' : '이미지 없음',
+              style: const TextStyle(
+                fontSize: 11,
+                color: Color(0xFF95877B),
+              ),
+            ),
+          ],
         ),
       );
     }
 
+    if (image.trim().isEmpty) {
+      return placeholder();
+    }
+
+    // 本地 assets 图片
+    if (image.startsWith('assets/')) {
+      return Image.asset(
+        image,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        errorBuilder: (_, __, ___) {
+          return placeholder(error: true);
+        },
+      );
+    }
+
+    // 兼容旧数据中的网络图片地址
     return Image.network(
       image,
       fit: BoxFit.cover,
+      width: double.infinity,
       errorBuilder: (_, __, ___) {
-        return Container(
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          alignment: Alignment.center,
-          child: const Icon(Icons.broken_image_outlined, size: 48),
-        );
+        return placeholder(error: true);
       },
     );
   }
 }
 
+// 空衣橱页面
 class _EmptyWardrobe extends StatelessWidget {
-  const _EmptyWardrobe({required this.onAdd});
+  const _EmptyWardrobe({
+    required this.onAdd,
+  });
 
   final VoidCallback onAdd;
 
@@ -417,19 +800,43 @@ class _EmptyWardrobe extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.checkroom_outlined, size: 64),
-            const SizedBox(height: 16),
-            const Text(
-              '你的衣橱还是空的',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Container(
+              width: 100,
+              height: 100,
+              decoration: const BoxDecoration(
+                color: Color(0xFFF0E9E1),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.checkroom_outlined,
+                size: 48,
+                color: Color(0xFF8C7059),
+              ),
             ),
-            const SizedBox(height: 8),
-            const Text('添加第一件衣服，开始整理你的衣橱吧。'),
-            const SizedBox(height: 18),
+            const SizedBox(height: 22),
+            const Text(
+              '아직 옷장이 비어 있어요',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF342D27),
+              ),
+            ),
+            const SizedBox(height: 9),
+            const Text(
+              '첫 번째 옷을 추가하고\n나만의 옷장을 만들어 보세요.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                color: Color(0xFF95877B),
+                height: 1.6,
+              ),
+            ),
+            const SizedBox(height: 22),
             FilledButton.icon(
               onPressed: onAdd,
-              icon: const Icon(Icons.add),
-              label: const Text('添加衣服'),
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('첫 번째 옷 추가하기'),
             ),
           ],
         ),
@@ -438,52 +845,85 @@ class _EmptyWardrobe extends StatelessWidget {
   }
 }
 
+// 详情信息行
 class _DetailRow extends StatelessWidget {
-  const _DetailRow({required this.label, required this.value});
+  const _DetailRow({
+    required this.label,
+    required this.value,
+  });
 
   final String label;
   final String value;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 80,
-            child: Text(
-              label,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+    return Row(
+      children: [
+        SizedBox(
+          width: 85,
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 13,
+              color: Color(0xFF95877B),
             ),
           ),
-          Expanded(
-            child: Text(
-              value,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF342D27),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
+// 分类韩语名称
 String _categoryName(String category) {
   switch (category) {
     case 'top':
-      return '上衣';
+      return '상의';
     case 'bottom':
-      return '下装';
+      return '하의';
     case 'shoes':
-      return '鞋子';
+      return '신발';
     case 'outerwear':
-      return '外套';
+      return '아우터';
+    case 'bag':
+      return '가방';
     case 'accessory':
-      return '配饰';
+      return '액세서리';
     default:
-      return '其他';
+      return '기타';
   }
+}
+
+// 颜色韩语名称
+String _colorName(String color) {
+  const colorNames = {
+    'white': '화이트',
+    'black': '블랙',
+    'gray': '그레이',
+    'grey': '그레이',
+    'beige': '베이지',
+    'brown': '브라운',
+    'blue': '블루',
+    'navy': '네이비',
+    'red': '레드',
+    'pink': '핑크',
+    'green': '그린',
+    'yellow': '옐로우',
+    'cream': '크림',
+    'purple': '퍼플',
+    'silver': '실버',
+    'gold': '골드',
+  };
+
+  return colorNames[color.toLowerCase()] ?? color;
 }

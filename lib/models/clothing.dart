@@ -1,5 +1,7 @@
-/// 衣服数据模型
-/// category: top / bottom / shoes / outerwear / accessory
+
+/// 의류 데이터 모델
+/// category: top / bottom / shoes / outerwear / bag / accessory
+
 class Clothing {
   const Clothing({
     required this.id,
@@ -19,7 +21,6 @@ class Clothing {
   final String category;
   final String color;
 
-  /// JSON 转 Clothing
   factory Clothing.fromJson(Map<String, dynamic> json) {
     return Clothing(
       id: json['id']?.toString() ?? '',
@@ -34,7 +35,6 @@ class Clothing {
     );
   }
 
-  /// Clothing 转 JSON，供 POST / PATCH 使用
   Map<String, dynamic> toJson() {
     return {
       if (id.isNotEmpty) 'id': id,
@@ -68,5 +68,32 @@ class Clothing {
   }
 }
 
-/// 衣服分类
-const clothingCategories = ['top', 'bottom', 'shoes', 'outerwear', 'accessory'];
+/// 옷장 카테고리
+const clothingCategories = [
+  'top',
+  'bottom',
+  'shoes',
+  'outerwear',
+  'bag',
+  'accessory',
+];
+
+/// 카테고리 한국어 이름
+String clothingCategoryName(String category) {
+  switch (category) {
+    case 'top':
+      return '상의';
+    case 'bottom':
+      return '하의';
+    case 'shoes':
+      return '신발';
+    case 'outerwear':
+      return '아우터';
+    case 'bag':
+      return '가방';
+    case 'accessory':
+      return '액세서리';
+    default:
+      return '기타';
+  }
+}

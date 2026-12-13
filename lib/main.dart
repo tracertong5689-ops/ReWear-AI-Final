@@ -9,6 +9,7 @@ import 'data/outfit_repository.dart';
 import 'data/place_repository.dart';
 import 'screens/main_navigation_screen.dart';
 import 'services/weather_service.dart';
+import 'theme/app_theme.dart';
 import 'viewmodels/clothing_view_model.dart';
 import 'viewmodels/outfit_view_model.dart';
 import 'viewmodels/place_view_model.dart';
@@ -100,21 +101,18 @@ class FinalStarterApp extends StatelessWidget {
     return MaterialApp(
       title: 'ReWear AI',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: AppTheme.lightTheme,
       initialRoute: AppRoutes.home,
       routes: {
         AppRoutes.home: (_) => MainNavigationScreen(
-          weatherService: weatherService,
-        ),
+              weatherService: weatherService,
+            ),
         AppRoutes.screen4: (_) => MainNavigationScreen(
-          weatherService: weatherService,
-        ),
+              weatherService: weatherService,
+            ),
         AppRoutes.screen5: (_) => MainNavigationScreen(
-          weatherService: weatherService,
-        ),
+              weatherService: weatherService,
+            ),
       },
     );
   }

@@ -51,3 +51,8 @@ app.*.map.json
 
 # json-server
 server/node_modules/
+# Widget Preview related
+.widget_preview/
+
+# Local database backups
+server/*.backup

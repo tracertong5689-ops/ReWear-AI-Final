@@ -1,41 +1,264 @@
-
 {
   "clothes": [
     {
       "id": 1,
-      "title": "White T-shirt",
-      "subtitle": "Basic cotton T-shirt",
-      "image": "",
-      "tags": ["basic", "casual", "daily"],
+      "title": "화이트 코튼 반팔 티셔츠",
+      "subtitle": "깔끔하고 편안한 베이직 티셔츠",
+      "image": "assets/images/clothes/white_tshirt.png",
+      "tags": [
+        "베이직",
+        "캐주얼",
+        "데일리"
+      ],
       "category": "top",
       "color": "white"
     },
     {
       "id": 2,
-      "title": "Blue Straight Jeans",
-      "subtitle": "Straight-fit denim pants",
-      "image": "",
-      "tags": ["denim", "casual", "daily"],
+      "title": "블루 스트레이트 데님",
+      "subtitle": "어떤 상의와도 잘 어울리는 데님 팬츠",
+      "image": "assets/images/clothes/blue_jeans.png",
+      "tags": [
+        "데님",
+        "캐주얼",
+        "데일리"
+      ],
       "category": "bottom",
       "color": "blue"
     },
     {
       "id": 3,
-      "title": "White Sneakers",
-      "subtitle": "Basic everyday sneakers",
-      "image": "",
-      "tags": ["basic", "comfortable", "daily"],
+      "title": "화이트 미니멀 스니커즈",
+      "subtitle": "매일 편하게 신을 수 있는 기본 스니커즈",
+      "image": "assets/images/clothes/white_sneakers.png",
+      "tags": [
+        "베이직",
+        "캐주얼",
+        "편안함"
+      ],
       "category": "shoes",
       "color": "white"
     },
     {
       "id": 4,
-      "title": "White Short Skirt",
-      "subtitle": "Simple short skirt",
-      "image": "",
-      "tags": ["simple", "summer", "daily"],
+      "title": "화이트 A라인 미니스커트",
+      "subtitle": "심플하고 깔끔한 디자인의 미니스커트",
+      "image": "assets/images/clothes/white_skirt.png",
+      "tags": [
+        "심플",
+        "페미닌",
+        "데일리"
+      ],
       "category": "bottom",
       "color": "white"
+    },
+    {
+      "id": 5,
+      "title": "베이지 니트 스웨터",
+      "subtitle": "부드러운 컬러의 데일리 니트",
+      "image": "assets/images/clothes/beige_knit.png",
+      "tags": [
+        "니트",
+        "데일리",
+        "미니멀"
+      ],
+      "category": "top",
+      "color": "beige"
+    },
+    {
+      "id": 6,
+      "title": "블랙 니트 가디건",
+      "subtitle": "가볍게 걸치기 좋은 베이직 가디건",
+      "image": "assets/images/clothes/black_cardigan.png",
+      "tags": [
+        "가디건",
+        "베이직",
+        "캐주얼"
+      ],
+      "category": "top",
+      "color": "black"
+    },
+    {
+      "id": 7,
+      "title": "블루 스트라이프 셔츠",
+      "subtitle": "깔끔한 스트라이프 패턴 셔츠",
+      "image": "assets/images/clothes/blue_striped_shirt.png",
+      "tags": [
+        "셔츠",
+        "스트라이프",
+        "오피스룩"
+      ],
+      "category": "top",
+      "color": "blue"
+    },
+    {
+      "id": 8,
+      "title": "크림 블라우스",
+      "subtitle": "부드럽고 여성스러운 분위기의 블라우스",
+      "image": "assets/images/clothes/cream_blouse.png",
+      "tags": [
+        "블라우스",
+        "페미닌",
+        "데이트룩"
+      ],
+      "category": "top",
+      "color": "cream"
+    },
+    {
+      "id": 9,
+      "title": "블랙 와이드 슬랙스",
+      "subtitle": "깔끔한 실루엣의 데일리 슬랙스",
+      "image": "assets/images/clothes/black_trousers.png",
+      "tags": [
+        "슬랙스",
+        "오피스룩",
+        "미니멀"
+      ],
+      "category": "bottom",
+      "color": "black"
+    },
+    {
+      "id": 10,
+      "title": "블루 데님 미디 스커트",
+      "subtitle": "캐주얼하게 연출하기 좋은 데님 스커트",
+      "image": "assets/images/clothes/denim_skirt.png",
+      "tags": [
+        "데님",
+        "스커트",
+        "캐주얼"
+      ],
+      "category": "bottom",
+      "color": "blue"
+    },
+    {
+      "id": 11,
+      "title": "베이지 와이드 팬츠",
+      "subtitle": "편안하면서도 세련된 와이드 팬츠",
+      "image": "assets/images/clothes/beige_pants.png",
+      "tags": [
+        "와이드핏",
+        "미니멀",
+        "데일리"
+      ],
+      "category": "bottom",
+      "color": "beige"
+    },
+    {
+      "id": 12,
+      "title": "베이지 트렌치코트",
+      "subtitle": "클래식한 분위기의 베이직 트렌치코트",
+      "image": "assets/images/clothes/beige_trench.png",
+      "tags": [
+        "트렌치코트",
+        "클래식",
+        "가을"
+      ],
+      "category": "outerwear",
+      "color": "beige"
+    },
+    {
+      "id": 13,
+      "title": "블랙 테일러드 재킷",
+      "subtitle": "단정하고 세련된 테일러드 재킷",
+      "image": "assets/images/clothes/black_blazer.png",
+      "tags": [
+        "재킷",
+        "오피스룩",
+        "클래식"
+      ],
+      "category": "outerwear",
+      "color": "black"
+    },
+    {
+      "id": 14,
+      "title": "브라운 캐주얼 재킷",
+      "subtitle": "따뜻한 브라운 컬러의 캐주얼 아우터",
+      "image": "assets/images/clothes/brown_jacket.png",
+      "tags": [
+        "재킷",
+        "캐주얼",
+        "데일리"
+      ],
+      "category": "outerwear",
+      "color": "brown"
+    },
+    {
+      "id": 15,
+      "title": "블랙 베이직 로퍼",
+      "subtitle": "다양한 스타일에 활용하기 좋은 로퍼",
+      "image": "assets/images/clothes/black_loafers.png",
+      "tags": [
+        "로퍼",
+        "클래식",
+        "미니멀"
+      ],
+      "category": "shoes",
+      "color": "black"
+    },
+    {
+      "id": 16,
+      "title": "베이지 플랫슈즈",
+      "subtitle": "가볍고 편안한 데일리 플랫슈즈",
+      "image": "assets/images/clothes/beige_flats.png",
+      "tags": [
+        "플랫슈즈",
+        "심플",
+        "페미닌"
+      ],
+      "category": "shoes",
+      "color": "beige"
+    },
+    {
+      "id": 17,
+      "title": "브라운 숄더백",
+      "subtitle": "데일리룩에 포인트를 더하는 숄더백",
+      "image": "assets/images/clothes/brown_shoulder_bag.png",
+      "tags": [
+        "숄더백",
+        "데일리",
+        "미니멀"
+      ],
+      "category": "bag",
+      "color": "brown"
+    },
+    {
+      "id": 18,
+      "title": "블랙 미니 핸드백",
+      "subtitle": "깔끔하고 세련된 미니 핸드백",
+      "image": "assets/images/clothes/black_handbag.png",
+      "tags": [
+        "핸드백",
+        "클래식",
+        "미니멀"
+      ],
+      "category": "bag",
+      "color": "black"
+    },
+    {
+      "id": 19,
+      "title": "골드 미니 펜던트 목걸이",
+      "subtitle": "은은한 포인트를 더하는 골드 목걸이",
+      "image": "assets/images/clothes/gold_necklace.png",
+      "tags": [
+        "목걸이",
+        "골드",
+        "액세서리"
+      ],
+      "category": "accessory",
+      "color": "gold"
+    },
+    {
+      "id": 20,
+      "title": "실버 미니 링 귀걸이",
+      "subtitle": "어떤 룩에도 잘 어울리는 심플한 귀걸이",
+      "image": "assets/images/clothes/silver_earrings.png",
+      "tags": [
+        "귀걸이",
+        "실버",
+        "액세서리"
+      ],
+      "category": "accessory",
+      "color": "silver"
     }
   ],
   "outfits": []

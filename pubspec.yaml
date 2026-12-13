@@ -1,13 +1,13 @@
+
 name: final_starter
-description: "GAI3008 기말 시작 템플릿 (3페이지 데모)"
-publish_to: 'none' # pub.dev에 올리지 않는 앱
+description: "ReWear AI - AI 옷장 및 코디 도우미"
+publish_to: 'none'
 
 version: 1.0.0+1
 
 environment:
   sdk: ^3.12.0
 
-# 수업 범위 패키지는 provider(상태 공유)와 http(서버 연동) 두 개뿐이다.
 dependencies:
   flutter:
     sdk: flutter
@@ -22,3 +22,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/images/clothes/
