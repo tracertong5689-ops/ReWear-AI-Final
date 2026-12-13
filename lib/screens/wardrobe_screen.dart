@@ -1,10 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/clothing.dart';
 import '../viewmodels/clothing_view_model.dart';
 import 'clothing_form_screen.dart';
+import '../widgets/motion.dart';
+import '../widgets/clothing_image.dart';
 
 class WardrobeScreen extends StatefulWidget {
   const WardrobeScreen({super.key});
@@ -17,8 +18,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   String _selectedCategory = 'all';
   String _searchQuery = '';
 
-  final TextEditingController _searchController =
-      TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   final List<Map<String, String>> _categories = [
     {'id': 'all', 'name': '전체'},
@@ -39,35 +39,30 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   Future<void> _openAddScreen() async {
     await Navigator.push<bool>(
       context,
-      MaterialPageRoute(
-        builder: (_) => const ClothingFormScreen(),
-      ),
+      MaterialPageRoute(builder: (_) => const ClothingFormScreen()),
     );
   }
 
   Future<void> _openDetail(Clothing clothing) async {
     await Navigator.push<void>(
       context,
-      MaterialPageRoute(
-        builder: (_) => ClothingDetailScreen(clothing: clothing),
-      ),
+      motionRoute<void>(context, ClothingDetailScreen(clothing: clothing)),
     );
   }
 
   List<Clothing> _filterClothes(List<Clothing> clothes) {
     return clothes.where((item) {
-      final matchesCategory = _selectedCategory == 'all' ||
-          item.category == _selectedCategory;
+      final matchesCategory =
+          _selectedCategory == 'all' || item.category == _selectedCategory;
 
       final query = _searchQuery.trim().toLowerCase();
 
-      final matchesSearch = query.isEmpty ||
+      final matchesSearch =
+          query.isEmpty ||
           item.title.toLowerCase().contains(query) ||
           item.color.toLowerCase().contains(query) ||
           item.subtitle.toLowerCase().contains(query) ||
-          item.tags.any(
-            (tag) => tag.toLowerCase().contains(query),
-          );
+          item.tags.any((tag) => tag.toLowerCase().contains(query));
 
       return matchesCategory && matchesSearch;
     }).toList();
@@ -77,25 +72,18 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   Widget build(BuildContext context) {
     final vm = context.watch<ClothingViewModel>();
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text(
           'My Wardrobe',
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.5,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5),
         ),
         actions: [
           Container(
             margin: const EdgeInsets.only(right: 20),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 13,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
             decoration: BoxDecoration(
               color: const Color(0xFFF0E9E1),
               borderRadius: BorderRadius.circular(30),
@@ -159,9 +147,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFFFFFDF9),
                 borderRadius: BorderRadius.circular(15),
-                border: Border.all(
-                  color: const Color(0xFFEAE1D7),
-                ),
+                border: Border.all(color: const Color(0xFFEAE1D7)),
               ),
               child: TextField(
                 controller: _searchController,
@@ -170,10 +156,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     _searchQuery = value;
                   });
                 },
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: Color(0xFF342D27),
-                ),
+                style: const TextStyle(fontSize: 13, color: Color(0xFF342D27)),
                 decoration: InputDecoration(
                   hintText: '옷 이름이나 색상으로 검색하기',
                   hintStyle: const TextStyle(
@@ -194,15 +177,10 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                               _searchQuery = '';
                             });
                           },
-                          icon: const Icon(
-                            Icons.close_rounded,
-                            size: 18,
-                          ),
+                          icon: const Icon(Icons.close_rounded, size: 18),
                         ),
                   border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 13,
-                  ),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 13),
                 ),
               ),
             ),
@@ -217,12 +195,10 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               scrollDirection: Axis.horizontal,
               itemCount: _categories.length,
-              separatorBuilder: (_, __) =>
-                  const SizedBox(width: 8),
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final category = _categories[index];
-                final selected =
-                    _selectedCategory == category['id'];
+                final selected = _selectedCategory == category['id'];
 
                 return ChoiceChip(
                   label: Text(category['name']!),
@@ -235,12 +211,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                   },
                   labelStyle: TextStyle(
                     fontSize: 12,
-                    fontWeight: selected
-                        ? FontWeight.w700
-                        : FontWeight.w500,
-                    color: selected
-                        ? Colors.white
-                        : const Color(0xFF796B60),
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected ? Colors.white : const Color(0xFF796B60),
                   ),
                   backgroundColor: const Color(0xFFFFFDF9),
                   selectedColor: const Color(0xFF8C7059),
@@ -265,12 +237,9 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             child: FutureBuilder<List<Clothing>>(
               future: vm.clothesFuture,
               builder: (context, snapshot) {
-                if (snapshot.connectionState ==
-                    ConnectionState.waiting) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(
-                    child: CircularProgressIndicator(
-                      color: Color(0xFF8C7059),
-                    ),
+                    child: CircularProgressIndicator(color: Color(0xFF8C7059)),
                   );
                 }
 
@@ -320,9 +289,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                 final clothes = _filterClothes(allClothes);
 
                 if (allClothes.isEmpty) {
-                  return _EmptyWardrobe(
-                    onAdd: _openAddScreen,
-                  );
+                  return _EmptyWardrobe(onAdd: _openAddScreen);
                 }
 
                 if (clothes.isEmpty) {
@@ -370,20 +337,13 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                       final crossAxisCount = width >= 1050
                           ? 4
                           : width >= 700
-                              ? 3
-                              : 2;
+                          ? 3
+                          : 2;
 
                       return GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(
-                          18,
-                          2,
-                          18,
-                          110,
-                        ),
-                        physics:
-                            const AlwaysScrollableScrollPhysics(),
-                        gridDelegate:
-                            SliverGridDelegateWithFixedCrossAxisCount(
+                        padding: const EdgeInsets.fromLTRB(18, 2, 18, 110),
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: crossAxisCount,
                           crossAxisSpacing: 13,
                           mainAxisSpacing: 15,
@@ -396,10 +356,8 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                           return ClothingCard(
                             clothing: clothing,
                             onTap: () => _openDetail(clothing),
-                            onFavorite: () =>
-                                vm.toggleFavorite(clothing.id),
-                            isFavorite:
-                                vm.isFavorite(clothing.id),
+                            onFavorite: () => vm.toggleFavorite(clothing.id),
+                            isFavorite: vm.isFavorite(clothing.id),
                           );
                         },
                       );
@@ -419,10 +377,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
         icon: const Icon(Icons.add_rounded),
         label: const Text(
           '옷 추가하기',
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
         ),
       ),
     );
@@ -459,7 +414,13 @@ class ClothingCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _ClothingImage(image: clothing.image),
+                  HeroMode(
+                    enabled: !reduceMotion(context),
+                    child: Hero(
+                      tag: 'clothing-${clothing.id}',
+                      child: _ClothingImage(image: clothing.image),
+                    ),
+                  ),
 
                   // 收藏按钮
                   Positioned(
@@ -553,22 +514,59 @@ class ClothingCard extends StatelessWidget {
 
 // 衣服详情页
 class ClothingDetailScreen extends StatelessWidget {
-  const ClothingDetailScreen({
-    super.key,
-    required this.clothing,
-  });
+  const ClothingDetailScreen({super.key, required this.clothing});
 
   final Clothing clothing;
 
   Future<void> _edit(BuildContext context) async {
     await Navigator.push<bool>(
       context,
-      MaterialPageRoute(
-        builder: (_) => ClothingFormScreen(
-          clothing: clothing,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => ClothingFormScreen(clothing: clothing)),
     );
+  }
+
+  Future<void> _delete(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('옷을 삭제할까요?'),
+          content: Text(
+            '"${clothing.title}"을(를) 옷장에서 삭제합니다.\\n'
+            '삭제한 옷은 다시 복구할 수 없습니다.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('취소'),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: Colors.red),
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text('삭제'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed != true || !context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+
+    try {
+      await context.read<ClothingViewModel>().deleteClothing(clothing.id);
+
+      if (!context.mounted) return;
+
+      Navigator.of(context).pop(true);
+
+      messenger.showSnackBar(const SnackBar(content: Text('옷이 삭제되었어요.')));
+    } catch (error) {
+      if (!context.mounted) return;
+
+      messenger.showSnackBar(SnackBar(content: Text('옷 삭제에 실패했어요: $error')));
+    }
   }
 
   @override
@@ -588,9 +586,7 @@ class ClothingDetailScreen extends StatelessWidget {
               isFavorite
                   ? Icons.favorite_rounded
                   : Icons.favorite_border_rounded,
-              color: isFavorite
-                  ? const Color(0xFFB77D76)
-                  : null,
+              color: isFavorite ? const Color(0xFFB77D76) : null,
             ),
           ),
           IconButton(
@@ -607,7 +603,13 @@ class ClothingDetailScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             child: AspectRatio(
               aspectRatio: 0.95,
-              child: _ClothingImage(image: clothing.image),
+              child: HeroMode(
+                enabled: !reduceMotion(context),
+                child: Hero(
+                  tag: 'clothing-${clothing.id}',
+                  child: _ClothingImage(image: clothing.image),
+                ),
+              ),
             ),
           ),
 
@@ -616,18 +618,16 @@ class ClothingDetailScreen extends StatelessWidget {
           Text(
             clothing.title,
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontSize: 25,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFF342D27),
-                ),
+              fontSize: 25,
+              fontWeight: FontWeight.w800,
+              color: const Color(0xFF342D27),
+            ),
           ),
 
           const SizedBox(height: 9),
 
           Text(
-            clothing.subtitle.isEmpty
-                ? '등록된 설명이 없어요.'
-                : clothing.subtitle,
+            clothing.subtitle.isEmpty ? '등록된 설명이 없어요.' : clothing.subtitle,
             style: const TextStyle(
               fontSize: 14,
               color: Color(0xFF95877B),
@@ -642,9 +642,7 @@ class ClothingDetailScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFFFFDF9),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: const Color(0xFFEAE1D7),
-              ),
+              border: Border.all(color: const Color(0xFFEAE1D7)),
             ),
             child: Column(
               children: [
@@ -652,10 +650,7 @@ class ClothingDetailScreen extends StatelessWidget {
                   label: '카테고리',
                   value: _categoryName(clothing.category),
                 ),
-                const Divider(
-                  height: 22,
-                  color: Color(0xFFEAE1D7),
-                ),
+                const Divider(height: 22, color: Color(0xFFEAE1D7)),
                 _DetailRow(
                   label: '색상',
                   value: clothing.color.isEmpty
@@ -682,10 +677,7 @@ class ClothingDetailScreen extends StatelessWidget {
           if (clothing.tags.isEmpty)
             const Text(
               '등록된 태그가 없어요.',
-              style: TextStyle(
-                fontSize: 13,
-                color: Color(0xFF95877B),
-              ),
+              style: TextStyle(fontSize: 13, color: Color(0xFF95877B)),
             )
           else
             Wrap(
@@ -713,6 +705,19 @@ class ClothingDetailScreen extends StatelessWidget {
             icon: const Icon(Icons.edit_outlined),
             label: const Text('옷 정보 수정하기'),
           ),
+
+          const SizedBox(height: 12),
+
+          OutlinedButton.icon(
+            onPressed: () => _delete(context),
+            icon: const Icon(Icons.delete_outline_rounded),
+            label: const Text('옷 삭제하기'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.red,
+              side: const BorderSide(color: Colors.redAccent),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+          ),
         ],
       ),
     );
@@ -721,74 +726,23 @@ class ClothingDetailScreen extends StatelessWidget {
 
 // 本地图片组件
 class _ClothingImage extends StatelessWidget {
-  const _ClothingImage({
-    required this.image,
-  });
+  const _ClothingImage({required this.image});
 
   final String image;
 
   @override
   Widget build(BuildContext context) {
-    Widget placeholder({bool error = false}) {
-      return Container(
-        color: const Color(0xFFF0E9E1),
-        alignment: Alignment.center,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              error
-                  ? Icons.image_not_supported_outlined
-                  : Icons.checkroom_outlined,
-              size: 42,
-              color: const Color(0xFFB3A69B),
-            ),
-            const SizedBox(height: 7),
-            Text(
-              error ? '이미지를 불러올 수 없어요' : '이미지 없음',
-              style: const TextStyle(
-                fontSize: 11,
-                color: Color(0xFF95877B),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (image.trim().isEmpty) {
-      return placeholder();
-    }
-
-    // 本地 assets 图片
-    if (image.startsWith('assets/')) {
-      return Image.asset(
-        image,
-        fit: BoxFit.cover,
-        width: double.infinity,
-        errorBuilder: (_, __, ___) {
-          return placeholder(error: true);
-        },
-      );
-    }
-
-    // 兼容旧数据中的网络图片地址
-    return Image.network(
-      image,
+    return ClothingImage(
+      image: image,
       fit: BoxFit.cover,
       width: double.infinity,
-      errorBuilder: (_, __, ___) {
-        return placeholder(error: true);
-      },
     );
   }
 }
 
 // 空衣橱页面
 class _EmptyWardrobe extends StatelessWidget {
-  const _EmptyWardrobe({
-    required this.onAdd,
-  });
+  const _EmptyWardrobe({required this.onAdd});
 
   final VoidCallback onAdd;
 
@@ -847,10 +801,7 @@ class _EmptyWardrobe extends StatelessWidget {
 
 // 详情信息行
 class _DetailRow extends StatelessWidget {
-  const _DetailRow({
-    required this.label,
-    required this.value,
-  });
+  const _DetailRow({required this.label, required this.value});
 
   final String label;
   final String value;
@@ -863,10 +814,7 @@ class _DetailRow extends StatelessWidget {
           width: 85,
           child: Text(
             label,
-            style: const TextStyle(
-              fontSize: 13,
-              color: Color(0xFF95877B),
-            ),
+            style: const TextStyle(fontSize: 13, color: Color(0xFF95877B)),
           ),
         ),
         Expanded(

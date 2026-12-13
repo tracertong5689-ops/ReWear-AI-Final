@@ -1,4 +1,3 @@
-
 import 'package:final_starter/data/clothing_repository.dart';
 import 'package:final_starter/data/outfit_repository.dart';
 import 'package:final_starter/data/place_repository.dart';
@@ -15,10 +14,8 @@ import 'package:final_starter/services/weather_service.dart';
 /// =======================================================
 
 class FakePlaceRepository implements PlaceRepository {
-  FakePlaceRepository({
-    List<Place>? seed,
-    this.fail = false,
-  }) : places = [...?seed];
+  FakePlaceRepository({List<Place>? seed, this.fail = false})
+    : places = [...?seed];
 
   final List<Place> places;
   final bool fail;
@@ -61,9 +58,7 @@ class FakePlaceRepository implements PlaceRepository {
       throw Exception('模拟地点服务器错误');
     }
 
-    final index = places.indexWhere(
-      (item) => item.id == place.id,
-    );
+    final index = places.indexWhere((item) => item.id == place.id);
 
     if (index == -1) {
       throw Exception('找不到需要修改的地点');
@@ -76,20 +71,9 @@ class FakePlaceRepository implements PlaceRepository {
 }
 
 const samplePlaces = [
-  Place(
-    id: '1',
-    title: '중앙도서관 3층',
-    category: '공부',
-    rating: 5,
-  ),
-  Place(
-    id: '2',
-    title: '정문 앞 카페',
-    category: '카페',
-    rating: 4,
-  ),
+  Place(id: '1', title: '중앙도서관 3층', category: '공부', rating: 5),
+  Place(id: '2', title: '정문 앞 카페', category: '카페', rating: 4),
 ];
-
 
 /// =======================================================
 /// 2. Fake Clothing Repository
@@ -97,16 +81,15 @@ const samplePlaces = [
 /// =======================================================
 
 class FakeClothingRepository implements ClothingRepository {
-  FakeClothingRepository({
-    List<Clothing>? seed,
-    this.fail = false,
-  }) : clothes = [...?seed];
+  FakeClothingRepository({List<Clothing>? seed, this.fail = false})
+    : clothes = [...?seed];
 
   final List<Clothing> clothes;
   final bool fail;
 
   final List<Clothing> created = [];
   final List<Clothing> updated = [];
+  final List<String> deleted = [];
 
   int _nextId = 100;
 
@@ -126,9 +109,7 @@ class FakeClothingRepository implements ClothingRepository {
     }
 
     final saved = clothing.copyWith(
-      id: clothing.id.isEmpty
-          ? '${_nextId++}'
-          : clothing.id,
+      id: clothing.id.isEmpty ? '${_nextId++}' : clothing.id,
     );
 
     clothes.add(saved);
@@ -143,9 +124,7 @@ class FakeClothingRepository implements ClothingRepository {
       throw Exception('模拟修改衣服失败');
     }
 
-    final index = clothes.indexWhere(
-      (item) => item.id == clothing.id,
-    );
+    final index = clothes.indexWhere((item) => item.id == clothing.id);
 
     if (index == -1) {
       throw Exception('找不到需要修改的衣服');
@@ -156,8 +135,23 @@ class FakeClothingRepository implements ClothingRepository {
 
     return clothing;
   }
-}
 
+  @override
+  Future<void> delete(String id) async {
+    if (fail) {
+      throw Exception('模拟删除衣服失败');
+    }
+
+    final index = clothes.indexWhere((item) => item.id == id);
+
+    if (index == -1) {
+      throw Exception('找不到需要删除的衣服');
+    }
+
+    clothes.removeAt(index);
+    deleted.add(id);
+  }
+}
 
 /// 测试用衣服数据
 const sampleClothes = [
@@ -184,17 +178,14 @@ const sampleClothes = [
   ),
 ];
 
-
 /// =======================================================
 /// 3. Fake Outfit Repository
 /// 模拟已保存穿搭数据，不连接 json-server。
 /// =======================================================
 
 class FakeOutfitRepository implements OutfitRepository {
-  FakeOutfitRepository({
-    List<Outfit>? seed,
-    this.fail = false,
-  }) : outfits = [...?seed];
+  FakeOutfitRepository({List<Outfit>? seed, this.fail = false})
+    : outfits = [...?seed];
 
   final List<Outfit> outfits;
   final bool fail;
@@ -219,9 +210,7 @@ class FakeOutfitRepository implements OutfitRepository {
     }
 
     final saved = outfit.copyWith(
-      id: outfit.id.isEmpty
-          ? '${_nextId++}'
-          : outfit.id,
+      id: outfit.id.isEmpty ? '${_nextId++}' : outfit.id,
     );
 
     outfits.add(saved);
@@ -230,7 +219,6 @@ class FakeOutfitRepository implements OutfitRepository {
     return saved;
   }
 }
-
 
 /// 测试用穿搭数据
 const sampleOutfits = [
@@ -244,16 +232,13 @@ const sampleOutfits = [
   ),
 ];
 
-
 /// =======================================================
 /// 4. Fake Weather Service
 /// 模拟 Open-Meteo 天气 API，不访问真实网络。
 /// =======================================================
 
 class FakeWeatherService extends WeatherService {
-  FakeWeatherService({
-    this.shouldFail = false,
-  });
+  FakeWeatherService({this.shouldFail = false});
 
   final bool shouldFail;
 

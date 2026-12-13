@@ -1,9 +1,10 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/clothing.dart';
 import '../models/outfit.dart';
+import '../widgets/outfit_ai_suggestion_card.dart';
+import '../widgets/clothing_image.dart';
 import '../viewmodels/clothing_view_model.dart';
 import '../viewmodels/outfit_view_model.dart';
 
@@ -77,9 +78,9 @@ class _OutfitCreatorScreenState extends State<OutfitCreatorScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Clothing? _findClothing(List<Clothing> clothes, String? id) {
@@ -151,9 +152,8 @@ class _OutfitCreatorScreenState extends State<OutfitCreatorScreen> {
                   children: [
                     Text(
                       '오늘은 어떤 스타일로 입을까요?',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -205,13 +205,21 @@ class _OutfitCreatorScreenState extends State<OutfitCreatorScreen> {
                 shoes: _findClothing(clothes, _shoesId),
               ),
 
+              const SizedBox(height: 20),
+
+              OutfitAiSuggestionCard(
+                top: _findClothing(clothes, _topId),
+                bottom: _findClothing(clothes, _bottomId),
+                shoes: _findClothing(clothes, _shoesId),
+              ),
+
               const SizedBox(height: 24),
 
               Text(
                 '코디 이름',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
 
@@ -257,17 +265,17 @@ class _OutfitCreatorScreenState extends State<OutfitCreatorScreen> {
                   Text(
                     '저장한 코디',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const Spacer(),
                   Text(
                     'MY LOOKBOOK',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          letterSpacing: 1.2,
-                          color: colors.secondary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      letterSpacing: 1.2,
+                      color: colors.secondary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
@@ -368,7 +376,9 @@ class _OutfitCreatorScreenState extends State<OutfitCreatorScreen> {
                                       '${shoe?.title ?? '신발'}',
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context).textTheme.bodySmall,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
                                     ),
                                   ],
                                 ),
@@ -545,11 +555,7 @@ class _OutfitPreview extends StatelessWidget {
   final Clothing? bottom;
   final Clothing? shoes;
 
-  Widget _previewItem(
-    BuildContext context,
-    String label,
-    Clothing? clothing,
-  ) {
+  Widget _previewItem(BuildContext context, String label, Clothing? clothing) {
     return Expanded(
       child: Column(
         children: [
@@ -569,9 +575,9 @@ class _OutfitPreview extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 3),
           Text(
@@ -600,8 +606,8 @@ class _OutfitPreview extends StatelessWidget {
                 Text(
                   '나의 코디 미리보기',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -647,26 +653,11 @@ class _ClothingAssetImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final path = image.trim();
-
-    if (path.isEmpty) {
-      return Container(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        child: const Icon(Icons.checkroom_outlined),
-      );
-    }
-
-    return Image.asset(
-      path,
+    return ClothingImage(
+      image: image,
       fit: BoxFit.cover,
       width: double.infinity,
       height: double.infinity,
-      errorBuilder: (context, error, stackTrace) {
-        return Container(
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          child: const Icon(Icons.broken_image_outlined),
-        );
-      },
     );
   }
 }

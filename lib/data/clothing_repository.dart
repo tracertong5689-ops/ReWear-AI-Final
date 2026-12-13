@@ -12,6 +12,8 @@ abstract class ClothingRepository {
   Future<Clothing> create(Clothing clothing);
 
   Future<Clothing> update(Clothing clothing);
+
+  Future<void> delete(String id);
 }
 
 /// 通过 json-server 读取和保存衣服。
@@ -84,5 +86,18 @@ class HttpClothingRepository implements ClothingRepository {
     return Clothing.fromJson(
       jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
     );
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    final uri = Uri.parse('$apiBase/clothes/${Uri.encodeComponent(id)}');
+
+    final response = await _client
+        .delete(uri)
+        .timeout(const Duration(seconds: 5));
+
+    if (response.statusCode != 200 && response.statusCode != 204) {
+      throw Exception('删除衣服失败：HTTP ${response.statusCode}');
+    }
   }
 }
